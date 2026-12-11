@@ -52,6 +52,14 @@ npm start
 npm test
 ```
 
+### 5. Deploy to Vercel
+This repository includes [vercel.json](vercel.json) and [api/index.ts](api/index.ts) configured for Vercel (Node.js `24.x` runtime + Vite static build).
+1. Import this GitHub repository in the Vercel Dashboard (`https://vercel.com/new`).
+2. Keep the default **Root Directory** (`.`)—Vercel reads `vercel.json` automatically to build `client/dist` and route `/api/*` to `api/index.ts`.
+3. Click **Deploy** to get your live demo URL.
+
+> **Note on Vercel Storage**: In Vercel's serverless runtime (`VERCEL=1`), SQLite writes to `/tmp/expenses.db`, which persists across warm requests but resets on serverless cold starts. Running locally (`npm run dev` / `npm start`) persists permanently to `server/data/expenses.db`.
+
 ---
 
 ## Features Completed

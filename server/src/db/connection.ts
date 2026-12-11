@@ -40,6 +40,9 @@ export function resolveDefaultDbPath(): string {
   if (process.env.DB_PATH) {
     return process.env.DB_PATH;
   }
+  if (process.env.VERCEL) {
+    return '/tmp/expenses.db';
+  }
   return path.resolve(__dirname, '../../data/expenses.db');
 }
 
@@ -50,7 +53,7 @@ export function createDatabase(dbPath: string = resolveDefaultDbPath()): Databas
   }
 
   const db = new DatabaseSync(dbPath);
-  if (dbPath !== ':memory:') {
+  if (dbPath !== ':memory:' && !process.env.VERCEL) {
     db.exec('PRAGMA journal_mode = WAL;');
   }
   db.exec('PRAGMA foreign_keys = ON;');
